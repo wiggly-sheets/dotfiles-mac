@@ -51,9 +51,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/domain-modeling/SKILL.md",
-      "skillFolderHash": "ea30ee454ba264543dbe40737973b1a5afb9f0e6",
+      "skillFolderHash": "e6ad07cda2c7debcb9cdcf796d6101898b4eb158",
       "installedAt": "2026-07-30T21:05:53.928Z",
-      "updatedAt": "2026-11-13T07:25:39.359Z"
+      "updatedAt": "2026-11-30T23:12:14.455Z",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
     },
     "grill-me": {
       "source": "mattpocock/skills",
@@ -96,9 +97,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/implement/SKILL.md",
-      "skillFolderHash": "4804b466ab26c9b9d8d42917547db133d1f20a9f",
+      "skillFolderHash": "40ddffb52da65368e3377acaa3fbc7b5683dc304",
       "installedAt": "2026-07-30T21:05:53.931Z",
-      "updatedAt": "2026-11-13T07:25:39.359Z"
+      "updatedAt": "2026-11-30T23:12:14.492Z",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
     },
     "improve-codebase-architecture": {
       "source": "mattpocock/skills",
@@ -132,9 +134,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/setup-matt-pocock-skills/SKILL.md",
-      "skillFolderHash": "b644b684781fd5baae57f6be000a180a4d4448d7",
+      "skillFolderHash": "edea9f8e67fbcf585ec0f84af6bc9b9f2eadd83f",
       "installedAt": "2026-07-30T21:05:53.935Z",
-      "updatedAt": "2026-11-13T07:25:39.359Z"
+      "updatedAt": "2026-11-30T23:12:14.547Z",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
     },
     "tdd": {
       "source": "mattpocock/skills",
@@ -168,9 +171,10 @@
       "sourceType": "github",
       "sourceUrl": "https://github.com/mattpocock/skills.git",
       "skillPath": "skills/engineering/to-tickets/SKILL.md",
-      "skillFolderHash": "2dee20ad722a31c04ededf9f2d83842473573045",
+      "skillFolderHash": "bf9012dd0781987ec693a52e3820f0dffc954824",
       "installedAt": "2026-07-30T21:05:53.937Z",
-      "updatedAt": "2026-11-13T07:25:39.359Z"
+      "updatedAt": "2026-11-30T23:12:14.598Z",
+      "commit": "fe3b143d813e0d9f0b22531e4e4c5f239745d643"
     },
     "triage": {
       "source": "mattpocock/skills",
@@ -297,6 +301,17 @@
       "skillFolderHash": "ac92229646fccf7315ae139c37b479b3790617f2",
       "installedAt": "2026-07-30T21:05:53.944Z",
       "updatedAt": "2026-11-13T07:25:39.359Z"
+    },
+    "frontend-design": {
+      "source": "anthropics/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/anthropics/skills.git",
+      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+      "skillPath": "skills/frontend-design/SKILL.md",
+      "skillFolderHash": "d79e2a5bb4df4a386c2adcdd9ab8709bba28c3f6",
+      "pluginName": "example-skills",
+      "installedAt": "2026-11-23T14:21:07.975Z",
+      "updatedAt": "2026-11-23T14:21:07.975Z"
     }
   },
   "dismissed": {
@@ -308,6 +323,7 @@
     "codex",
     "cursor",
     "droid",
+    "fx",
     "gemini-cli",
     "github-copilot",
     "kilo",

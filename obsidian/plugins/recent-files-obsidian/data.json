@@ -5,12 +5,12 @@
       "path": "vorssaint.md"
     },
     {
-      "basename": "repo workflow",
-      "path": "repo workflow.md"
-    },
-    {
       "basename": "sketchybar",
       "path": "sketchybar.md"
+    },
+    {
+      "basename": "repo workflow",
+      "path": "repo workflow.md"
     }
   ],
   "omittedPaths": [],

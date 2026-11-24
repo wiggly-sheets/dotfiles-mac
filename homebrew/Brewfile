@@ -1,9 +1,11 @@
+tap "66hex/frame", "https://github.com/66HEX/homebrew-frame"
 tap "a-shygun/dripfetch", "https://github.com/a-shygun/dripfetch.git"
 tap "a-shygun/terrascope", "https://github.com/a-shygun/Terrascope.git", trusted: { formulae: ["terrascope"] }
 tap "abue-ammar/tinycast", trusted: true
 tap "achannarasappa/tap", "https://github.com/achannarasappa/tap.git", trusted: true
 tap "alecharmon/tap"
 tap "alielsokary/tap", trusted: { casks: ["caskhub"] }
+tap "anomalyco/tap"
 tap "apple/apple", trusted: true
 tap "asmvik/formulae", "https://github.com/asmvik/homebrew-formulae.git", trusted: true
 tap "bengerthelorf/tap", "https://github.com/Bengerthelorf/homebrew-tap", trusted: true
@@ -11,7 +13,6 @@ tap "bjarneo/cliamp"
 tap "browsh-org/browsh", trusted: true
 tap "can1357/tap"
 tap "catskull/homebrew", "https://github.com/catskull/homebrew", trusted: true
-tap "charmbracelet/tap"
 tap "christian-sc26/formulae"
 tap "clainstone/tap"
 tap "codeeditapp/formulae"
@@ -26,7 +27,6 @@ tap "gitmichaelqiu/tap"
 tap "gromgit/brewtils", trusted: true
 tap "gromgit/fuse", trusted: true
 tap "gschurck/fuzzybrew"
-tap "hewigovens/tap", "https://github.com/hewigovens/homebrew-tap.git"
 tap "homielab/mountmate", "https://github.com/homielab/mountmate", trusted: true
 tap "jackielii/tap", trusted: true
 tap "jnsahaj/lumen"
@@ -79,7 +79,7 @@ tap "urtti/szt"
 tap "valkyrie00/bbrew", "https://github.com/Valkyrie00/homebrew-bbrew", trusted: true
 tap "vukkt/tap"
 tap "wakmail/tap"
-tap "waydabber/betterdisplay"
+tap "waydabber/betterdisplay", trusted: true
 tap "wickenico/wailbrew", trusted: true
 tap "wiggly-sheets/tap", trusted: true
 tap "writronic/tap", trusted: { casks: ["macursor"] }
@@ -392,6 +392,8 @@ brew "macchina"
 brew "mackup"
 # Sudoless performance monitoring for Apple Silicon processors
 brew "macmon"
+# Real-time power consumption monitor for Apple Silicon Macs
+brew "macpow"
 # Apple Silicon Monitor Top written in Go Lang
 brew "mactop"
 # Quickly generate a temporary email address
@@ -514,6 +516,8 @@ brew "pv"
 brew "pygments"
 # Python interface to Tcl/Tk
 brew "python-tk@3.13"
+# Modern man page viewer
+brew "qman"
 # File browser
 brew "ranger"
 # Rsync for cloud storage
@@ -602,6 +606,8 @@ brew "tidemail"
 brew "tig"
 # High-performance, platform-neutral implementation of VNC
 brew "tiger-vnc"
+# Detect terminal injection, homograph, and pipe-to-shell attacks
+brew "tirith"
 # Terminal multiplexer
 brew "tmux"
 # Tool for opening git repositories as tmux sessions
@@ -630,6 +636,8 @@ brew "tuicr"
 brew "tuios"
 # Fast, keyboard-driven terminal UI for todo.txt
 brew "tuxedo"
+# Zap words flying across the screen by typing them correctly
+brew "typespeed"
 # macOS command-line tool to work with default apps
 brew "utiluti"
 # Extremely fast Python package installer and resolver, written in Rust
@@ -660,8 +668,12 @@ brew "wget"
 brew "wget2"
 # Why is this running?
 brew "witr"
+# Build server protocol implementation for integrating Xcode with sourcekit-lsp
+brew "xcode-build-server"
 # Generate your Xcode project from a spec file and your folder structure
 brew "xcodegen"
+# Command-line tool to install and switch between multiple versions of Xcode
+brew "xcodes"
 # Follow the mouse X demo using the X SHAPE extension
 brew "xeyes"
 # Friendly and fast tool for sending HTTP requests
@@ -710,8 +722,6 @@ brew "christian-sc26/formulae/yabai", trusted: true
 brew "clainstone/tap/cbirds", trusted: true
 # A command-line-interface to open files/folders in CodeEdit.app
 brew "codeeditapp/formulae/codeedit-cli", trusted: true
-# A window border system for macOS
-brew "felixkratz/formulae/borders", trusted: true
 # Custom macOS statusbar with shell plugin, interaction and graph support
 brew "felixkratz/formulae/sketchybar", link: false, trusted: true
 # Turns macOS input fields into real vim buffers
@@ -726,7 +736,7 @@ brew "gschurck/fuzzybrew/fuzzybrew", trusted: true
 brew "jnsahaj/lumen/lumen", trusted: true
 # Drop in replacement for ueberzug written in C++
 brew "jstkdng/programs/ueberzugpp", trusted: true
-# IDE-style autocomplete for your terminal (zsh, bash and fish)
+# IDE-style autocomplete for your terminal (zsh, bash, fish and nushell)
 brew "kevengoncalves/tap/lig", trusted: true
 # Coordinates SketchyBar and the native macOS menu bar
 brew "malpern/tap/sketchybar-toggle", trusted: true
@@ -765,7 +775,9 @@ brew "valkyrie00/bbrew/bbrew", trusted: true
 # Liquid Glass theme for iTerm2, Ghostty, kitty and Warp
 brew "vukkt/tap/iglass", trusted: true
 # BetterDisplay CLI proxy
-brew "waydabber/betterdisplay/betterdisplaycli", trusted: true
+brew "waydabber/betterdisplay/betterdisplaycli"
+# Window borders for tiling window managers
+brew "wiggly-sheets/tap/borders", trusted: true
 # Note editor and whiteboard
 cask "affine"
 # Enable Windows-like alt-tab
@@ -842,8 +854,6 @@ cask "clop"
 cask "coconutbattery"
 # Code editor
 cask "codeedit"
-# OpenAI's coding agent that runs in your terminal
-cask "codex"
 # Menu bar app for tracking agentic coding limits and usage
 cask "codexbar"
 # Mount network shares quick and easy
@@ -859,8 +869,6 @@ cask "crisp"
 cask "crossover"
 # Download and manage your addons and mods
 cask "curseforge"
-# Write, edit, and chat about your code with AI
-cask "cursor"
 # Customise menu item keyboard shortcuts
 cask "customshortcuts"
 # Server and cloud storage browser
@@ -925,27 +933,30 @@ cask "finetune"
 cask "firefox"
 # Privacy-focused Firefox-based browser
 cask "floorp"
-# Change the behavior of the fn keys depending on the active application
-cask "fluor"
 # Screen colour temperature controller
 cask "flux-app"
 # Markdown previews in Finder QuickLook with diagrams and math
-cask "xykong/tap/flux-markdown"
+cask "xykong/tap/flux-markdown", trusted: true
 # Focusrite interface controller
 cask "focusrite-control"
 # Quick Look extension for folders
 cask "folder-preview-pro"
+# Application icon font for SketchyBar
 cask "font-sketchybar-app-font"
 # Audio player
 cask "foobar2000"
 # File-automation app that watches folders and runs rules
 cask "lab421/tap/forel", trusted: true
+# High-performance media conversion utility
+cask "66hex/frame/frame", trusted: true
 # Audio converter and CD ripper
 cask "freac"
 # Horizontal and vertical rulers
 cask "free-ruler"
 # 3D parametric modeller
 cask "freecad"
+# Local OpenAI-compatible LLM router
+cask "freellmapi"
 # System monitor tool
 cask "ftop"
 # Tool to measure the computer system's performance
@@ -991,6 +1002,8 @@ cask "helium-browser"
 cask "herdr-app"
 # Game launcher
 cask "heroic"
+# Local voice dictation
+cask "anomalyco/tap/hex", trusted: true
 # Homebrew's official GUI
 cask "homebrew-app"
 # Free and open-source media player
@@ -1025,6 +1038,8 @@ cask "kitty"
 cask "knockknock"
 # Free and open-source painting and sketching program
 cask "krita"
+# Web browser
+cask "ladybird"
 # Utility that shows the latest app updates
 cask "latest"
 # macOS Launchpad replacement for macOS Tahoe and later
@@ -1045,6 +1060,8 @@ cask "little-snitch"
 cask "lm-studio"
 # AI agent for working with open models
 cask "lm-studio-bionic"
+# Open-source cross-platform alternative to AirDrop
+cask "localsend"
 # Cable-free audio router
 cask "loopback"
 # Trims video and audio files losslessly
@@ -1083,8 +1100,8 @@ cask "megasync"
 cask "rafaelswi/menubarusb/menubarusb"
 # Access the menu from anywhere
 cask "menuwhere"
-# AI-first productivity assistant for Microsoft 365
-cask "microsoft-365-copilot"
+# AI assistant
+cask "microsoft-copilot"
 # Sandbox construction video game
 cask "minecraft"
 # Manage your windows in Mission Control
@@ -1151,8 +1168,6 @@ cask "onyx"
 cask "openchamber"
 # Personal AI assistant
 cask "openclaw"
-# AI coding agent desktop client
-cask "opencode-desktop"
 # Retro video game emulation for macOS (ARM build)
 cask "catskull/homebrew/openemu-arm"
 # Local-first alternative to Logitech Options+ for HID++ devices
@@ -1303,8 +1318,6 @@ cask "startupfolder"
 cask "stats"
 # Video game digital distribution service
 cask "steam"
-# Open-source media center
-cask "stremio"
 # Mux and tag mp4 files
 cask "subler"
 # Text editor for code, markup and prose
@@ -1329,6 +1342,8 @@ cask "syncthing-app"
 cask "syntax-highlight"
 # Minimal GUI for AI code agents
 cask "t3-code"
+# System-wide haptic feedback for Force Touch trackpads
+cask "tactile"
 # Mesh VPN based on WireGuard
 cask "tailscale-app"
 # Windows-style taskbar as a Dock replacement
@@ -1377,6 +1392,8 @@ cask "typewhisper/tap/typewhisper"
 cask "ubersicht"
 # Desktop application for Unsloth Studio
 cask "unsloth"
+# Utility that shows the latest app updates
+cask "updatest"
 # AI image upscaler
 cask "upscayl"
 # Newsreader and Usenet client
@@ -1413,6 +1430,8 @@ cask "whichspace"
 cask "whisky"
 # Network protocol analyzer
 cask "wireshark-app"
+# Install and switch between multiple versions of Xcode
+cask "xcodes-app"
 # Original Xbox Emulator
 cask "xemu"
 # Open-source version of the X.Org X Window System
@@ -1495,6 +1514,7 @@ mas "Sparrow Weather", id: 6449440582
 mas "Speediness", id: 1596706466
 mas "Sprinkles", id: 1500209074
 mas "Startup Manager", id: 1296723195
+mas "Strimr", id: 6757491271
 mas "Swift Playground", id: 1496833156
 mas "TestFlight", id: 899247664
 mas "Tilt", id: 6819511315

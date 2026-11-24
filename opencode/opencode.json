@@ -9,11 +9,14 @@
     "~/dotfiles/skills"
   ],
   "plugins": [
-    "@mumme-it/opencode-caveman",
-    "@dietrichgebert/ponytail",
-    "@rizal72/oc-models-pro",
+    "@mumme-it/opencode-caveman@latest",
+    "@dietrichgebert/ponytail@latest",
+    "@rizal72/oc-models-pro@latest",
     "/Users/Zeb/Developer/opencode-v2-lsp-support",
-    "@tarquinen/opencode-dcp@latest"
+    "@tarquinen/opencode-dcp@latest",
+    "@chncaesar/opencode-plugin-memory@latest",
+    "opencode-waitfor",
+   "opencode-session-reflection"
   ],
   "lsp": {
     "sourcekit-lsp": {
@@ -135,6 +138,18 @@
       "deepwiki": {
         "type": "remote",
         "url": "https://mcp.deepwiki.com/mcp"
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/Users/Zeb/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/Users/Zeb",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   },

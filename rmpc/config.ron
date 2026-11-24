@@ -24,7 +24,7 @@
         method: Auto,
         max_size_px: (width: 1000, height: 1000),
         disabled_protocols: ["http://", "https://"],
-        vertical_align: Bottom,
+        vertical_align: Center,
         horizontal_align: Center,
     ),
     cava: (
@@ -140,7 +140,6 @@
                     (size: "40%", pane: Split(
                         direction: Vertical,
                         panes: [
-                            (size: "6", pane: Pane(Empty())),
                             (size: "100%", pane: Pane(AlbumArt)),
                             (size: "3", pane: Split(
                                 direction: Vertical,

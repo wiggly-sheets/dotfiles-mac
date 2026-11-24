@@ -1,5 +1,6 @@
 # scripting addition
-echo "$(whoami) ALL=(root) NOPASSWD: sha256:$(shasum -a 256 /opt/homebrew/bin/yabai | cut -d " " -f 1) /opt/homebrew/bin/yabai --load-sa" | sudo -n tee /private/etc/sudoers.d/yabai
+# the sudoers rule is installed once, pinned to the path so a brew upgrade cannot invalidate it:
+#   echo "$(whoami) ALL=(root) NOPASSWD: /opt/homebrew/bin/yabai --load-sa" | sudo tee /private/etc/sudoers.d/yabai
 /opt/homebrew/bin/yabai -m signal --add event=dock_did_restart action="sudo /opt/homebrew/bin/yabai --load-sa"
 sudo /opt/homebrew/bin/yabai --load-sa
 
@@ -8,8 +9,6 @@ CONFIGS=(
   "layout bsp"
   "window_origin_display focused"
   "window_insertion_point focused"
-  "window_zoom_persist false"
-  "window_topmost off"
   "split_type auto"
   "auto_balance on"
   "split_ratio 0.50"
@@ -17,10 +16,9 @@ CONFIGS=(
   "left_padding 0"
   "right_padding 0"
   "top_padding 0"
-  "bottom_padding 43"
-  "window_gap 1"
+  "bottom_padding 42"
+  "window_gap 0"
   "window_shadow float"
-  "window_opacity off"
   "mouse_follows_focus on"
   "focus_follows_mouse autoraise"
   "mouse_modifier alt"
