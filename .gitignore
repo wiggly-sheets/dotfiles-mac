@@ -118,3 +118,11 @@ current_theme
 current_setup
 
 *.mbd
+
+# Local app state
+obsidian/workspace.json
+CodeEdit/editor-restoration.db
+opencode/session-reflections/
+
+# Obsidian plugin vendor bundles (reinstall via community plugins)
+obsidian/plugins/
