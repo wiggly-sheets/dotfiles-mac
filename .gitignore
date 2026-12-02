@@ -126,3 +126,9 @@ opencode/session-reflections/
 
 # Obsidian plugin vendor bundles (reinstall via community plugins)
 obsidian/plugins/
+
+# Auto-generated / vendored
+karabiner/automatic_backups/
+hunk/state.json
+yazi/plugins/
+yazi/flavors/
