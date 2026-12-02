@@ -132,3 +132,6 @@ karabiner/automatic_backups/
 hunk/state.json
 yazi/plugins/
 yazi/flavors/
+
+# CodeEdit vendored language servers
+CodeEdit/Language Servers/stylua/
