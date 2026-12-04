@@ -27,7 +27,10 @@ CONFIGS=(
   "insert_feedback_color 0xffc0caf5"
   "window_native_tabs on"
   "mouse_bsp_live_resize on"
-
+  "window_size_constraints on"  # respect min/max sizes
+  "window_size_learning on"      # learn min sizes apps don't report (Mail)
+  "window_size_steps on"    # follow windows that resize in steps
+  "window_size_overflow overlap"  
 )
 for cfg in "${CONFIGS[@]}"; do
   /opt/homebrew/bin/yabai -m config $cfg

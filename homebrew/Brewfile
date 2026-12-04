@@ -53,6 +53,7 @@ tap "nikgrbn/tap"
 tap "nohajc/anylinuxfs"
 tap "notwadegrimridge/brew", trusted: true
 tap "openclaw/tap"
+tap "openemu-silicon/openemu-silicon", "https://github.com/OpenEmu-Silicon/homebrew-openemu-silicon", trusted: true
 tap "penso/tap", trusted: { casks: ["herdr-gpui"] }
 tap "philocalyst/tap", trusted: true
 tap "pixdeo/tap"
@@ -722,8 +723,6 @@ brew "christian-sc26/formulae/yabai", trusted: true
 brew "clainstone/tap/cbirds", trusted: true
 # A command-line-interface to open files/folders in CodeEdit.app
 brew "codeeditapp/formulae/codeedit-cli", trusted: true
-# Custom macOS statusbar with shell plugin, interaction and graph support
-brew "felixkratz/formulae/sketchybar", link: false, trusted: true
 # Turns macOS input fields into real vim buffers
 brew "felixkratz/formulae/svim", trusted: true
 # Interactive TUI for Homebrew
@@ -778,6 +777,8 @@ brew "vukkt/tap/iglass", trusted: true
 brew "waydabber/betterdisplay/betterdisplaycli"
 # Window borders for tiling window managers
 brew "wiggly-sheets/tap/borders", trusted: true
+# Scriptable status bar replacement
+brew "wiggly-sheets/tap/sketchybar", trusted: true
 # Note editor and whiteboard
 cask "affine"
 # Enable Windows-like alt-tab
@@ -1132,6 +1133,8 @@ cask "neo-network-utility"
 cask "neodisk"
 # Htop on steroids
 cask "neohtop"
+# Native code and text editor
+cask "neon-vision-editor"
 # Neovim Client
 cask "neovide-app"
 # Free and open-source RSS reader
@@ -1170,6 +1173,8 @@ cask "openchamber"
 cask "openclaw"
 # Retro video game emulation for macOS (ARM build)
 cask "catskull/homebrew/openemu-arm"
+# Native Apple Silicon port of the OpenEmu multi-system emulator
+cask "openemu-silicon/openemu-silicon/openemu-silicon"
 # Local-first alternative to Logitech Options+ for HID++ devices
 cask "openlogi"
 # Real-time strategy game engine for Westwood games

@@ -6,6 +6,8 @@ options=(
   style=round
   ax_focus=on
   active_only=on
+  position=inside
+  hide_single_window=on
   blacklist="Phone Mirroring,Passwords,Stickies"
 )
 borders "${options[@]}"

@@ -90,6 +90,11 @@
           "key" : "g",
           "type" : "application",
           "value" : "/Applications/Ghostty.app"
+        },
+        {
+          "key" : "r",
+          "type" : "application",
+          "value" : "/Applications/Rex.app"
         }
       ],
       "key" : "t",
@@ -209,11 +214,6 @@
           "key" : "m",
           "type" : "application",
           "value" : "/Applications/Clop.app"
-        },
-        {
-          "key" : "t",
-          "type" : "url",
-          "value" : "raycast-x://extensions/SeoFood/typewhisper/start-dictation"
         }
       ],
       "key" : "p",

@@ -47,7 +47,6 @@ candidates=$("$JQ" -rn \
     ([$windows[] | select(real_window) | .space] | unique) as $occupied
     | [ $spaces[]
         | select(.index as $i | $occupied | any(. == $i) | not)
-        | select((.["has-focus"] // false) | not)
         | select(.display as $d | [$spaces[] | select(.display == $d)] | length > 1)
         | .index
       ]
@@ -73,6 +72,13 @@ while IFS= read -r idx; do
   if printf '%s' "$space_windows" | "$JQ" -e "$REAL_WINDOW_DEF"' any(.[]; real_window)' >/dev/null 2>&1; then
     log "space $idx now has windows, skipping"
     continue
+  fi
+
+  # If this is the focused space, move focus away first so yabai doesn't
+  # have to pick a new one on its own.
+  focused_idx=$("$YABAI" -m query --spaces --space 2>/dev/null | "$JQ" -r '.index // empty' 2>/dev/null)
+  if [ "$focused_idx" = "$idx" ]; then
+    "$YABAI" -m space --focus prev 2>/dev/null || "$YABAI" -m space --focus next 2>/dev/null
   fi
 
   log "destroying empty space $idx"

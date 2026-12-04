@@ -3,7 +3,9 @@
   "model": "opencode-go/deepseek-v4.1-flash",
   "default_agent": "build",
   "experimental": {
-    "full_codemode": true
+    "full_codemode": true,
+    "background_compaction": true,
+    "mcp_skills": false
   },
   "skills": [
     "~/dotfiles/skills"
@@ -16,7 +18,8 @@
     "@tarquinen/opencode-dcp@latest",
     "@chncaesar/opencode-plugin-memory@latest",
     "opencode-waitfor",
-   "opencode-session-reflection"
+   "opencode-session-reflection",
+   "/Users/Zeb/.config/openchamber/plugins/openchamber"
   ],
   "lsp": {
     "sourcekit-lsp": {
@@ -2194,5 +2197,9 @@
         }
       }
     }
+  },
+  "compaction": {
+    "buffer": "50%",
+    "background": true
   }
 }
