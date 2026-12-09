@@ -1,0 +1,116 @@
+# pls global config — built from https://pls.cli.rs/cookbooks/starters/
+# Rust is configured out of the box; Office starters omitted (no Office files here).
+icons:
+  pdf: "" # nf-seti-pdf
+  image: "" # nf-oct-image
+  audio: "" # nf-seti-audio
+  video: "" # nf-oct-video
+  text: "" # nf-seti-text
+  table: "󰓫" # nf-md-table
+  python: "" # nf-seti-python
+  html: "" # nf-seti-html
+  css: "" # nf-seti-css
+  sass: "" # nf-seti-sass
+  less: "" # nf-seti-less
+  markdown: "" # nf-fa-markdown
+  javascript: "󰌞" # nf-md-language_javascript
+  typescript: "󰛦" # nf-md-language_typescript
+  vue: "" # nf-seti-vue
+  react: "" # nf-seti-react
+
+specs:
+  # Common files
+  - pattern: \.pdf$
+    icons:
+      - pdf
+  - pattern: \.(png|jpe?g|bmp|webp)$
+    icons:
+      - image
+  - pattern: \.(mp3|wav|aac)$
+    icons:
+      - audio
+  - pattern: \.(mp4|mov|avi|mkv|webm)$
+    icons:
+      - video
+  - pattern: \.(txt|rtf)$
+    icons:
+      - text
+  - pattern: \.(csv|tsv)$
+    icons:
+      - table
+
+  # Python
+  - pattern: \.py$
+    icons:
+      - python
+    style: rgb(255,212,59)
+  - pattern: requirements.*\.txt$
+    icons:
+      - lock
+  - pattern: ^(pyproject\.toml|Pipfile)$
+    icons:
+      - package
+  - pattern: ^(poetry|pdm|uv)\.lock$
+    icons:
+      - lock
+    importance: -1
+    collapse:
+      name: pyproject.toml
+  - pattern: ^Pipfile\.lock$
+    icons:
+      - lock
+    importance: -1
+    collapse:
+      name: Pipfile
+
+  # Web development
+  - pattern: \.md$
+    icons:
+      - markdown
+  - pattern: \.x?html?$
+    icons:
+      - html
+    style: rgb(255,212,59)
+  - pattern: \.s[ac]ss$
+    icons:
+      - sass
+    style: rgb(255,212,59)
+  - pattern: \.less$
+    icons:
+      - less
+    style: rgb(255,212,59)
+  - pattern: \.css$
+    icons:
+      - css
+    style: rgb(79,192,141)
+    collapse:
+      ext: scss
+
+  # JavaScript/TypeScript
+  - pattern: \.ts$
+    icons:
+      - typescript
+    style: rgb(49,120,198)
+  - pattern: \.(c|m)?js$
+    icons:
+      - javascript
+    style: rgb(247,223,30)
+    collapse:
+      ext: ts
+  - pattern: \.vue$
+    icons:
+      - vue
+    style: rgb(79,192,141)
+  - pattern: \.(j|t)sx$
+    icons:
+      - react
+    style: rgb(97,218,251)
+  - pattern: ^package-lock\.json$
+    icons:
+      - package
+  - pattern: ^(pnpm-lock\.yaml|package-lock\.json)$
+    icons:
+      - lock
+    importance: -1
+    collapse:
+      name: package.json

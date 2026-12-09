@@ -56,7 +56,11 @@ Rules the tap enforces:
 - `service do` needs `environment_variables PATH: std_service_path_env`.
 - A product with no upstream release makes `releases/latest` 404 and kills the whole sync job. Cut the release first.
 
-## 6. Install and report
+## 6. Keep the README true
+
+Every product README follows the `create-readme` shape: centred hero with icon and tagline, badges, quick links, then `### Install with Homebrew` and `## Updating`. Check the version string in the README and the fork-provenance split before tagging, not after.
+
+## 7. Install and report
 
 ```sh
 brew reinstall wiggly-sheets/tap/<name>

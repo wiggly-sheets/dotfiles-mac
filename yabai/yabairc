@@ -16,7 +16,7 @@ CONFIGS=(
   "left_padding 0"
   "right_padding 0"
   "top_padding 0"
-  "bottom_padding 42"
+  "bottom_padding 40"
   "window_gap 0"
   "window_shadow float"
   "mouse_follows_focus on"
@@ -30,7 +30,10 @@ CONFIGS=(
   "window_size_constraints on"  # respect min/max sizes
   "window_size_learning on"      # learn min sizes apps don't report (Mail)
   "window_size_steps on"    # follow windows that resize in steps
-  "window_size_overflow overlap"  
+  "window_size_overflow overlap"
+  "real_fullscreen_menubar  hide"  # hide | hover | show
+  "real_fullscreen_dock  hide"   # hide | hover | show
+  "yabai -m config real_fullscreen_titlebar on"    # off removes the title bar and toolbar
 )
 for cfg in "${CONFIGS[@]}"; do
   /opt/homebrew/bin/yabai -m config $cfg
@@ -133,6 +136,7 @@ FLOAT_APPS=(
   "^Mole$"
   "^Spacemap$"
   "^Vorssaint$"
+  "^Stickies$"
 )
 for app in "${FLOAT_APPS[@]}"; do
   yabai_rule \

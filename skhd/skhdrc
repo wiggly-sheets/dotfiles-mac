@@ -104,8 +104,10 @@ shift + alt - s : /opt/homebrew/bin/yabai -m window --toggle sticky
 # zoom window to take up whole space
 shift + alt - m : /opt/homebrew/bin/yabai -m window --toggle zoom-fullscreen
 
-# move window to native full-screen 
+# move window to native full-screen
 shift + alt - z : /opt/homebrew/bin/yabai -m window --toggle native-fullscreen
+
+shift + alt - d : /opt/homebrew/bin/yabai -m window --toggle real-fullscreen
 
 # zoom window to take up size of parent node
 shift + alt - i : /opt/homebrew/bin/yabai -m window --toggle zoom-parent
@@ -114,16 +116,16 @@ shift + alt - i : /opt/homebrew/bin/yabai -m window --toggle zoom-parent
 shift + cmd - o : /opt/homebrew/bin/yabai -m window --toggle pip; /opt/homebrew/bin/yabai -m window --toggle sticky
 
 # swap windows
-shift + alt - j : /opt/homebrew/bin/yabai -m window --swap south 
+shift + alt - j : /opt/homebrew/bin/yabai -m window --swap south
 shift + alt - k : /opt/homebrew/bin/yabai -m window --swap north
 shift + alt - h : /opt/homebrew/bin/yabai -m window --swap west
 shift + alt - l : /opt/homebrew/bin/yabai -m window --swap east
 
 # move window and split
 ctrl + alt - j : /opt/homebrew/bin/yabai -m window --warp south
-ctrl + alt - k : /opt/homebrew/bin/yabai -m window --warp north 
+ctrl + alt - k : /opt/homebrew/bin/yabai -m window --warp north
 ctrl + alt - h : /opt/homebrew/bin/yabai -m window --warp west
-ctrl + alt - l : /opt/homebrew/bin/yabai -m window --warp east 
+ctrl + alt - l : /opt/homebrew/bin/yabai -m window --warp east
 ctrl + alt - n : /opt/homebrew/bin/yabai -m window --warp next
 ctrl + alt - p : /opt/homebrew/bin/yabai -m window --warp prev
 ctrl + alt - f : /opt/homebrew/bin/yabai -m window --warp first
@@ -268,4 +270,4 @@ alt + shift - t : ~/dotfiles/yabai/scripts/new_space_after_move.sh
 cmd + shift - t : ~/dotfiles/yabai/scripts/new_space_after_move_focus.sh
 
 # destroy all empty spaces
-shift + alt - d : ~/dotfiles/yabai/scripts/destroy_empty_spaces.sh
+shift + alt - w : ~/dotfiles/yabai/scripts/destroy_empty_spaces.sh

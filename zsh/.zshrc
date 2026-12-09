@@ -1,3 +1,6 @@
+# >>> lig pre >>>
+eval "$("/opt/homebrew/opt/lig/bin/lig" init zsh pre)"
+# <<< lig pre <<<
 # ================================================================
 # ZSH CONFIGURATION
 # macOS Apple Silicon | Ghostty | Oh My Zsh | Powerlevel10k
@@ -13,7 +16,6 @@ if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]
     source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
 
-
 # ------------------------------------------------
 # Environment
 # ------------------------------------------------
@@ -21,10 +23,8 @@ fi
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_CACHE_HOME="$HOME/.cache"
 export XDG_STATE_HOME="${XDG_STATE_HOME:-$HOME/.local/state}"
+export PATH="$HOME/.local/bin:$PATH"
 
-export EDITOR="nvim"
-export VISUAL="nvim"
-export NVIM_APPNAME="nvim"
 
 export NEOVIDE_CONFIG="$HOME/dotfiles/.config/neovide/config.toml"
 export EZA_CONFIG_DIR="$HOME/dotfiles/.config/eza/"
@@ -40,7 +40,6 @@ export GEM_HOME="$HOME/.local/share/gem/ruby/$(ruby -e 'print RUBY_VERSION' 2>/d
 
 # If the computed Ruby directory does not exist, RubyGems can still
 # use its default configuration. Review GEM_HOME if using mise Ruby.
-
 
 # ------------------------------------------------
 # PATH
@@ -63,7 +62,6 @@ path=(
 )
 
 export PATH
-
 
 # ------------------------------------------------
 # History
@@ -93,7 +91,6 @@ ENABLE_CORRECTION="true"
 COMPLETION_WAITING_DOTS="true"
 HIST_STAMPS="mm/dd/yyyy"
 
-
 # ------------------------------------------------
 # Oh My Zsh plugins
 # ------------------------------------------------
@@ -109,7 +106,6 @@ plugins=(
 
 source "$ZSH/oh-my-zsh.sh"
 
-
 # ------------------------------------------------
 # Powerlevel10k
 # ------------------------------------------------
@@ -119,7 +115,6 @@ if [[ -r "$HOMEBREW_PREFIX/share/powerlevel10k/powerlevel10k.zsh-theme" ]]; then
 fi
 
 [[ -r "$HOME/.p10k.zsh" ]] && source "$HOME/.p10k.zsh"
-
 
 # ------------------------------------------------
 # Completion
@@ -180,7 +175,6 @@ zstyle ':fzf-tab:*' fzf-flags \
 zstyle ':fzf-tab:complete:cd:*' fzf-preview \
     'eza -1 --color=always $realpath'
 
-
 # ------------------------------------------------
 # Syntax highlighting and autosuggestions
 # ------------------------------------------------
@@ -192,15 +186,6 @@ if [[ -r "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]
     source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 fi
 
-# Fast syntax highlighting
-# Check the installed formula for the correct filename.
-if [[ -r "$HOMEBREW_PREFIX/opt/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" ]]; then
-    source "$HOMEBREW_PREFIX/opt/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
-elif [[ -r "$HOMEBREW_PREFIX/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh" ]]; then
-    source "$HOMEBREW_PREFIX/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh"
-fi
-
-
 # ------------------------------------------------
 # Atuin history
 # ------------------------------------------------
@@ -208,7 +193,6 @@ fi
 if (( $+commands[atuin] )); then
     eval "$(atuin init zsh)"
 fi
-
 
 # ------------------------------------------------
 # fzf
@@ -222,7 +206,6 @@ if (( $+commands[fzf] )); then
     eval "$(fzf --zsh)"
 fi
 
-
 # ------------------------------------------------
 # Zoxide
 # ------------------------------------------------
@@ -230,7 +213,6 @@ fi
 # The Oh My Zsh zoxide plugin may already initialize zoxide.
 # Do not initialize it again here unless you remove that plugin.
 # eval "$(zoxide init zsh)"
-
 
 # ------------------------------------------------
 # Misc tool integrations
@@ -251,7 +233,6 @@ if [[ -r "$HOMEBREW_PREFIX/share/forgit/forgit.plugin.zsh" ]]; then
     source "$HOMEBREW_PREFIX/share/forgit/forgit.plugin.zsh"
 fi
 
-
 # ------------------------------------------------
 # OpenCode environment
 # ------------------------------------------------
@@ -262,7 +243,6 @@ if [[ -r "$HOME/dotfiles/opencode/opencode.env" ]]; then
     set +a
 fi
 
-
 # ------------------------------------------------
 # Mise
 # ------------------------------------------------
@@ -271,17 +251,13 @@ if (( $+commands[mise] )); then
     eval "$(mise activate zsh)"
 fi
 
-
-# ------------------------------------------------
-# Broot
-# ------------------------------------------------
-
-# This is the Bash launcher from your original configuration.
-# Retained for compatibility with your existing setup.
-if [[ -r "$HOME/.config/broot/launcher/bash/br" ]]; then
-    source "$HOME/.config/broot/launcher/bash/br"
+# Gem binaries from mise ruby (GEM_HOME comes from mise)
+if [ -n "$GEM_HOME" ] && [ -d "$GEM_HOME/bin" ]; then
+    case ":$PATH:" in
+        *":$GEM_HOME/bin:"*) ;;
+        *) export PATH="$GEM_HOME/bin:$PATH" ;;
+    esac
 fi
-
 
 # ------------------------------------------------
 # Aliases
@@ -291,7 +267,6 @@ alias c='clear'
 alias ac='cd && clear'
 
 alias nv='nvim'
-alias vim='nvim'
 
 alias ff='fastfetch -c all'
 alias top='btop'
@@ -318,8 +293,8 @@ alias src='source ~/.zshrc'
 
 alias gc='git commit'
 alias gp='git push'
-alias oc='opencode'
 
+alias oc='opencode'
 
 # ------------------------------------------------
 # Functions
@@ -344,3 +319,36 @@ spf() {
 }
 
 source /Users/Zeb/.config/broot/launcher/bash/br
+
+# pnpm
+export PNPM_HOME='/Users/Zeb/Library/pnpm'
+case ":$PATH:" in
+  ":$PNPM_HOME/bin:"*) ;;
+  *) export PATH="$PATH:$PNPM_HOME/bin" ;;
+esac
+# pnpm end
+
+# To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
+[[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
+# >>> lig post >>>
+eval "$("/opt/homebrew/opt/lig/bin/lig" init zsh post)"
+# <<< lig post <<<
+
+source /opt/homebrew/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-highlighting/fast-syntax-highlighting.plugin.zsh
+
+# Hermes Agent command
+case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
+
+# Bug-bounty engagement scaffolding (bug-bounty-claude-skills)
+source ~/.claude/scripts/hunt.sh
+
+tere() {
+    local result=$(command tere "$@")
+    [ -n "$result" ] && cd -- "$result"
+}
+# oMLX: CLI shim path begin
+case ":$PATH:" in
+  *":$HOME/.omlx/bin:"*) ;;
+  *) export PATH="$HOME/.omlx/bin:$PATH" ;;
+esac
+# oMLX: CLI shim path end

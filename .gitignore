@@ -135,3 +135,7 @@ yazi/flavors/
 
 # CodeEdit vendored language servers
 CodeEdit/Language Servers/stylua/
+
+# orca plugins (local only, not shared)
+opencode/plugins/orca-opencode-status.js
+opencode/plugins/orca-opencode-status-tui/tui.js

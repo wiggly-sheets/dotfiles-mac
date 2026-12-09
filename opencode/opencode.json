@@ -19,7 +19,8 @@
     "@chncaesar/opencode-plugin-memory@latest",
     "opencode-waitfor",
    "opencode-session-reflection",
-   "/Users/Zeb/.config/openchamber/plugins/openchamber"
+   "/Users/Zeb/.config/openchamber/plugins/openchamber",
+   "@openchamber/opencode-search-providers@^1"
   ],
   "lsp": {
     "sourcekit-lsp": {
@@ -153,6 +154,39 @@
         "environment": {
           "OPENCODE_BROWSER_RUNTIME": "auto-update"
         }
+      },
+      "github": {
+        "type": "remote",
+        "url": "https://api.githubcopilot.com/mcp/",
+        "headers": {
+          "Authorization": "Bearer {env:GITHUB_PERSONAL_ACCESS_TOKEN}"
+        },
+        "disabled": false
+      },
+      "linear": {
+        "type": "remote",
+        "url": "https://mcp.linear.app/mcp",
+        "disabled": false
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp",
+        "disabled": false
+      },
+      "mermaid-chart": {
+        "type": "remote",
+        "url": "https://chatgpt.mermaid.ai/anthropic/mcp",
+        "disabled": false
+      },
+      "tldraw": {
+        "type": "remote",
+        "url": "https://tldraw-mcp-app.tldraw.workers.dev/mcp",
+        "disabled": false
+      },
+      "canva": {
+        "type": "remote",
+        "url": "https://mcp.canva.com/mcp",
+        "disabled": false
       }
     }
   },
