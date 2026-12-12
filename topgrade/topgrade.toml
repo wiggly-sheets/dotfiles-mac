@@ -40,9 +40,6 @@ disable = []
 # Don't ask for confirmations (no default value)
 assume_yes = true
 
-# Do not ask to retry failed steps (default: false)
-no_retry = false
-
 # Run inside tmux (default: false)
 run_in_tmux = false
 

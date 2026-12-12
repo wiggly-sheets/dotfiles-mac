@@ -269,7 +269,6 @@ alias ac='cd && clear'
 alias nv='nvim'
 
 alias ff='fastfetch -c all'
-alias top='btop'
 
 alias cd='z'
 alias cat='bat'
@@ -277,8 +276,8 @@ alias cat='bat'
 alias ls='eza --long --color=always --icons=always --all --git --git-repos'
 alias lst='eza --long --color=always --icons=always --all --git --git-repos --tree'
 
-alias fvim='~/.config/scripts/fzf_listoldfiles.sh'
-alias ovim='~/.config/scripts/zoxide_openfiles_nvim.sh'
+alias fv='~/.config/scripts/fzf_listoldfiles.sh'
+alias ov='~/.config/scripts/zoxide_openfiles_nvim.sh'
 
 alias cp='cp -i'
 alias mv='mv -i'
@@ -338,9 +337,6 @@ source /opt/homebrew/opt/zsh-fast-syntax-highlighting/share/zsh-fast-syntax-high
 
 # Hermes Agent command
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) export PATH="$HOME/.local/bin:$PATH" ;; esac
-
-# Bug-bounty engagement scaffolding (bug-bounty-claude-skills)
-source ~/.claude/scripts/hunt.sh
 
 tere() {
     local result=$(command tere "$@")

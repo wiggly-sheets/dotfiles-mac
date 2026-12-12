@@ -187,6 +187,11 @@
         "type": "remote",
         "url": "https://mcp.canva.com/mcp",
         "disabled": false
+      },
+      "notion": {
+        "type": "remote",
+        "url": "https://mcp.notion.com/mcp",
+        "disabled": false
       }
     }
   },
@@ -2234,6 +2239,7 @@
   },
   "compaction": {
     "buffer": "50%",
-    "background": true
+    "background": true,
+    "auto": true
   }
 }

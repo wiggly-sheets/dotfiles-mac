@@ -65,7 +65,7 @@ nerdfont = true
 show_select_icons = true
 # 
 # Set transparent background or not (this only work when your terminal background is transparent)
-transparent_background = true
+transparent_background = false
 # 
 # File preview width allow '0' (this mean same as file panel),'x' x must be less than 10 and greater than 1 (This means that the width of the file preview will be one xth of the total width.)
 file_preview_width = 0
